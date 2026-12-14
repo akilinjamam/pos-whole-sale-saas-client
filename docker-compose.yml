@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  opwsl-c:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=https://server.erpbd.tech  # <--- Replace with your actual production API URL NOW..!
+    container_name: opwsl-c
+    ports:
+      - "3013:80"
+    restart: unless-stopped
