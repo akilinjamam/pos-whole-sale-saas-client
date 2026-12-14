@@ -39,4 +39,4 @@ jobs:
             # Clean up old unused images
             docker image prune -f
 
-            echo "Frontend deployment completed successfully!"
+            echo "Frontend deployment completed successfully...!"
