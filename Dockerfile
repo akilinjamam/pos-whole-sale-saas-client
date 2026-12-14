@@ -17,6 +17,9 @@ RUN npm run build
 # --- Stage 2: Serve with Nginx ---
 FROM nginx:alpine
 
+# Copy custom Nginx config with SPA fallback (try_files)
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
 # Copy built assets from the builder stage to Nginx's public folder
 COPY --from=builder /app/dist /usr/share/nginx/html
 
